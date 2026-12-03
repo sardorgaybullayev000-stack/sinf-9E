@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Toshkent viloyati, Bekobod shahar, 5-sonli umumta'lim maktabi | 9-"E" Sinf</title>
+    <style>
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --accent: #38bdf8;
+            --bg: #f1f5f9;
+            --card: rgba(255, 255, 255, 0.96);
+            --text: #1e293b;
+            --muted: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+            padding-bottom: 30px;
+        }
+
+        /* Floating Particles Canvas */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        header, nav, .container, footer {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Animated Gradient Header */
+        header {
+            background: linear-gradient(-45deg, #1e3a8a, #2563eb, #0284c7, #1d4ed8);
+            background-size: 400% 400%;
+            animation: gradientBG 12s ease infinite;
+            color: white;
+            text-align: center;
+            padding: 36px 16px 54px;
+            border-bottom-left-radius: 28px;
+            border-bottom-right-radius: 28px;
+            box-shadow: 0 10px 25px rgba(37, 99, 235, 0.25);
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Sayt admini tugmasi (o'ng tepada) */
+        .admin-link {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(8px);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.25s ease;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+            z-index: 10;
+        }
+
+        .admin-link:hover {
+            background: #ffffff;
+            color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+        }
+
+        .school-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.18);
+            backdrop-filter: blur(6px);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 6px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        header p {
+            font-size: 1rem;
+            opacity: 0.92;
+        }
+
+        /* Mobile-friendly Navigation */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: -22px;
+            padding: 0 10px;
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            background: #ffffff;
+            color: var(--primary);
+            border: none;
+            padding: 10px 14px;
+            border-radius: 22px;
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            transition: all 0.25s ease;
+            min-height: 42px;
+        }
+
+        nav button:hover, nav button.active {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 24px auto;
+            padding: 0 12px;
+        }
+
+        .section {
+            display: none;
+            animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--card);
+            backdrop-filter: blur(10px);
+            padding: 18px;
+            border-radius: 18px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+            margin-bottom: 18px;
+            border: 1px solid rgba(255,255,255,0.85);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            border-bottom: 2px solid #e2e8f0;
+            padding-bottom: 10px;
+            margin-bottom: 16px;
+        }
+
+        .section-header h2 {
+            color: var(--primary);
+            font-size: 1.3rem;
+            margin: 0;
+        }
+
+        .action-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 9px 14px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+            min-height: 38px;
+        }
+
+        .action-btn:hover {
+            background: var(--secondary);
+        }
+
+        .action-btn.save-btn {
+            background: #16a34a;
+        }
+
+        .action-btn.save-btn:hover {
+            background: #15803d;
+        }
+
+        /* Manual Edit Panel (Qo'lda tahrirlash oynasi) */
+        .manual-edit-panel {
+            display: none;
+            background: #eff6ff;
+            border: 1.5px solid #93c5fd;
+            border-radius: 14px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+
+        .manual-edit-panel.active {
+            display: block;
+            animation: slideUp 0.3s ease;
+        }
+
+        .manual-edit-panel h3 {
+            color: var(--secondary);
+            font-size: 1.05rem;
+            margin-bottom: 12px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            background: #ffffff;
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--primary);
+        }
+
+        /* Stats */
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .stat-box {
+            background: linear-gradient(145deg, #eff6ff, #dbeafe);
+            padding: 16px;
+            border-radius: 14px;
+            text-align: center;
+            border: 1px solid #bfdbfe;
+        }
+
+        .stat-box h3 {
+            font-size: 1.25rem;
+            color: var(--secondary);
+            margin-bottom: 4px;
+        }
+
+        .stat-box p {
+            color: var(--muted);
+            font-size: 0.88rem;
+            font-weight: 500;
+        }
+
+        /* Schedule */
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 12px;
+        }
+
+        .day-card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 14px;
+            padding: 14px;
+        }
+
+        .day-card h3 {
+            color: var(--secondary);
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 5px;
+        }
+
+        .day-card ol {
+            padding-left: 20px;
+        }
+
+        .day-card li {
+            margin-bottom: 7px;
+            font-size: 0.9rem;
+        }
+
+        .lesson-title {
+            font-weight: 600;
+            color: var(--text);
+            display: block;
+        }
+
+        .lesson-info {
+            font-size: 0.78rem;
+            color: var(--muted);
+            display: block;
+        }
+
+        /* Schedule Manual Edit Inputs */
+        .lesson-edit-row {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            background: #ffffff;
+            padding: 8px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            margin-bottom: 8px;
+        }
+
+        .lesson-edit-row input {
+            padding: 6px 8px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            width: 100%;
+        }
+
+        /* Students */
+        .student-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 10px;
+        }
+
+        .student-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            padding: 10px 12px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 500;
+        }
+
+        .avatar {
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.85rem;
+            font-weight: bold;
+        }
+
+        .student-name {
+            flex: 1;
+            word-break: break-word;
+        }
+
+        .student-edit-input {
+            flex: 1;
+            padding: 7px 10px;
+            border: 1.5px solid #93c5fd;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            background: #ffffff;
+            width: 100%;
+        }
+
+        .del-btn {
+            background: #fee2e2;
+            color: #dc2626;
+            border: none;
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.05rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .add-box {
+            display: none;
+            margin-top: 15px;
+            gap: 8px;
+            flex-direction: column;
+            background: #eff6ff;
+            padding: 14px;
+            border-radius: 12px;
+            border: 1.5px solid #93c5fd;
+        }
+
+        .add-box.active {
+            display: flex;
+        }
+
+        .add-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .add-box input, .add-box textarea {
+            flex: 1;
+            min-width: 180px;
+            padding: 10px 12px;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            background: #ffffff;
+        }
+
+        /* Gallery */
+        .empty-gallery {
+            text-align: center;
+            padding: 35px 15px;
+            background: #f8fafc;
+            border: 2px dashed #cbd5e1;
+            border-radius: 14px;
+            color: var(--muted);
+        }
+
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+        }
+
+        .media-card {
+            background: #ffffff;
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+        }
+
+        .media-card img, .media-card video {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            display: block;
+            background: #0f172a;
+        }
+
+        .media-caption {
+            padding: 10px 12px;
+            font-size: 0.88rem;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        /* News / Announcements */
+        .news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .news-item {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-left: 4px solid var(--primary);
+            padding: 12px 14px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .news-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .news-content input, .news-content textarea {
+            width: 100%;
+            padding: 8px 10px;
+            border: 1.5px solid #93c5fd;
+            border-radius: 8px;
+            font-size: 0.92rem;
+            background: #ffffff;
+        }
+
+        .news-date {
+            font-size: 0.78rem;
+            color: var(--muted);
+            display: block;
+        }
+
+        .news-item h3 {
+            font-size: 1.05rem;
+            color: var(--text);
+        }
+
+        .news-item p {
+            font-size: 0.92rem;
+            color: #334155;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px 15px;
+            color: var(--muted);
+            font-size: 0.82rem;
+        }
+
+        /* Custom Password Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            padding: 16px;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-box {
+            background: white;
+            padding: 22px;
+            border-radius: 18px;
+            width: 100%;
+            max-width: 340px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.22);
+        }
+
+        .modal-box h3 {
+            color: var(--text);
+            margin-bottom: 6px;
+        }
+
+        .modal-box p {
+            color: var(--muted);
+            font-size: 0.88rem;
+            margin-bottom: 14px;
+        }
+
+        .modal-box input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            font-size: 1.15rem;
+            text-align: center;
+            letter-spacing: 3px;
+            margin-bottom: 10px;
+            outline: none;
+        }
+
+        .modal-box input:focus {
+            border-color: var(--primary);
+        }
+
+        .modal-error {
+            color: #dc2626;
+            font-size: 0.85rem;
+            margin-bottom: 10px;
+            display: none;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 10px;
+        }
+
+        .modal-actions button {
+            flex: 1;
+            padding: 11px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.92rem;
+        }
+
+        .btn-cancel {
+            background: #e2e8f0;
+            color: #475569;
+        }
+
+        .btn-confirm {
+            background: var(--primary);
+            color: white;
+        }
+
+        /* Responsive adjustments for phones */
+        @media (max-width: 600px) {
+            header {
+                padding: 14px 12px 46px;
+                border-bottom-left-radius: 22px;
+                border-bottom-right-radius: 22px;
+            }
+            .header-top-bar {
+                display: flex;
+                justify-content: flex-end;
+                width: 100%;
+                margin-bottom: 10px;
+            }
+            .admin-link {
+                position: static;
+                font-size: 0.8rem;
+                padding: 6px 12px;
+            }
+            header h1 {
+                font-size: 1.75rem;
+            }
+            .school-badge {
+                font-size: 0.78rem;
+                padding: 5px 12px;
+            }
+            nav {
+                gap: 6px;
+                margin-top: -20px;
+            }
+            nav button {
+                padding: 8px 12px;
+                font-size: 0.82rem;
+                flex: 1 1 auto;
+                text-align: center;
+            }
+            .card {
+                padding: 15px;
+                border-radius: 14px;
+            }
+            .section-header h2 {
+                font-size: 1.15rem;
+            }
+            .schedule-grid, .student-list, .media-grid, .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="particles-canvas"></canvas>
+
+    <header>
+        <div class="header-top-bar">
+            <a href="https://t.me/Sariwinn" target="_blank" rel="noopener noreferrer" class="admin-link">✈️ Sayt admini</a>
+        </div>
+        <div class="school-badge" id="headerSchoolBadge">🏫 Toshkent viloyati, Bekobod shahar, 5-sonli umumta'lim maktabi</div>
+        <h1>🎓 <span id="headerClassName">9-"E" SINF</span></h1>
+        <p id="headerSlogan">Ahil, bilimli va kelajak sari intiluvchi jamoa!</p>
+    </header>
+
+    <nav>
+        <button class="active" onclick="showTab('about', this)">Sinf haqida</button>
+        <button onclick="showTab('gallery', this)">📸 Rasm/Video</button>
+        <button onclick="showTab('schedule', this)">Dars jadvali</button>
+        <button onclick="showTab('students', this)">O‘quvchilar</button>
+        <button onclick="showTab('news', this)">E’lonlar</button>
+    </nav>
+
+    <div class="container">
+        <!-- 1. SINF HAQIDA -->
+        <div id="about" class="section active">
+            <div class="card">
+                <div class="section-header">
+                    <h2>Bizning sinf haqida</h2>
+                    <button class="action-btn" id="editAboutBtn" onclick="toggleAboutEdit()">
+                        🔒 Ma’lumotlarni tahrirlash
+                    </button>
+                </div>
+
+                <!-- QO'LDA TAHRIRLASH MAYDONLARI -->
+                <div class="manual-edit-panel" id="aboutEditPanel">
+                    <h3>✏️ Ma’lumotlarni qo‘lda o‘zgartiring:</h3>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Sinf nomi (Bosh sahifada ham o‘zgaradi):</label>
+                            <input type="text" id="inputClassName" oninput="livePreviewClassName(this.value)">
+                        </div>
+                        <div class="form-group">
+                            <label>O‘quv yili:</label>
+                            <input type="text" id="inputClassYear">
+                        </div>
+                        <div class="form-group">
+                            <label>Maktab nomi:</label>
+                            <input type="text" id="inputSchoolTitle">
+                        </div>
+                        <div class="form-group">
+                            <label>Shahar / Manzil:</label>
+                            <input type="text" id="inputSchoolSub">
+                        </div>
+                        <div class="form-group">
+                            <label>Sinf rahbari:</label>
+                            <input type="text" id="inputTeacherName">
+                        </div>
+                        <div class="form-group">
+                            <label>Lavozimi:</label>
+                            <input type="text" id="inputTeacherRole">
+                        </div>
+                        <div class="form-group full-width">
+                            <label>Sinf haqida tavsif matni:</label>
+                            <textarea id="inputAboutDesc" rows="3"></textarea>
+                        </div>
+                    </div>
+                </div>
+
+                <p id="aboutDescription">Xush kelibsiz! Bu yerda Toshkent viloyati, Bekobod shahar 5-sonli umumta'lim maktabining 9-"E" sinfi kundalik hayoti, esdalik rasm va videolari, dars jadvali hamda muhim e'lonlar jamlangan.</p>
+                
+                <div class="stats">
+                    <div class="stat-box">
+                        <h3 id="statSchoolTitle">5-maktab</h3>
+                        <p id="statSchoolSub">Bekobod shahri</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3 id="aboutClassName">9-"E" sinf</h3>
+                        <p id="statClassYear">2026/2027 o‘quv yili</p>
+                    </div>
+                    <div class="stat-box">
+                        <h3 id="statTeacherName">Sultonova Ma'mura</h3>
+                        <p id="statTeacherRole">Sinf rahbari</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. RASM VA VIDEO GALEREYASI -->
+        <div id="gallery" class="section">
+            <div class="card">
+                <div class="section-header">
+                    <h2>📸 Sinf esdaliklari</h2>
+                    <button class="action-btn" onclick="requestPassword('media')">
+                        🔒 Rasm / Video qo‘shish
+                    </button>
+                    <input type="file" id="mediaInput" accept="image/*,video/*" multiple hidden onchange="handleMediaUpload(event)">
+                </div>
+
+                <div id="emptyGallery" class="empty-gallery">
+                    <p style="font-size: 1.05rem; font-weight: 600; margin-bottom: 5px;">Hozircha rasm va videolar yuklanmagan</p>
+                    <p style="font-size: 0.88rem;">Yuqoridagi <b>"Rasm / Video qo‘shish"</b> tugmasini bosib, parol orqali telefoningizdan yuklashingiz mumkin.</p>
+                </div>
+
+                <div class="media-grid" id="mediaGrid"></div>
+            </div>
+        </div>
+
+        <!-- 3. DARS JADVALI -->
+        <div id="schedule" class="section">
+            <div class="card">
+                <div class="section-header">
+                    <h2>Haftalik dars jadvali</h2>
+                    <button class="action-btn" id="editScheduleBtn" onclick="toggleScheduleEdit()">
+                        🔒 Jadvalni tahrirlash
+                    </button>
+                </div>
+                <div class="schedule-grid" id="scheduleGrid"></div>
+            </div>
+        </div>
+
+        <!-- 4. O'QUVCHILAR -->
+        <div id="students" class="section">
+            <div class="card">
+                <div class="section-header">
+                    <h2><span id="studentsTabClassName">9-"E" sinf</span> o‘quvchilari</h2>
+                    <button class="action-btn" id="editStudentsBtn" onclick="toggleStudentsEdit()">
+                        🔒 Ismlarni tahrirlash
+                    </button>
+                </div>
+
+                <div class="add-box" id="addStudentBox" style="margin-top: 0; margin-bottom: 14px;">
+                    <label style="font-size: 0.85rem; font-weight: 600; color: var(--secondary);">➕ Yangi o‘quvchi qo‘shish:</label>
+                    <div class="add-row">
+                        <input type="text" id="newStudentInput" placeholder="O‘quvchi ismi va familiyasini yozing...">
+                        <button class="action-btn save-btn" onclick="addStudent()">Qo‘shish</button>
+                    </div>
+                </div>
+
+                <div class="student-list" id="studentList"></div>
+            </div>
+        </div>
+
+        <!-- 5. E'LONLAR -->
+        <div id="news" class="section">
+            <div class="card">
+                <div class="section-header">
+                    <h2>So‘nggi e’lonlar</h2>
+                    <button class="action-btn" id="editNewsBtn" onclick="toggleNewsEdit()">
+                        🔒 E’lonlarni tahrirlash
+                    </button>
+                </div>
+
+                <div class="add-box" id="addNewsBox" style="margin-top: 0; margin-bottom: 14px;">
+                    <label style="font-size: 0.85rem; font-weight: 600; color: var(--secondary);">➕ Yangi e’lon qo‘shish:</label>
+                    <input type="text" id="newNewsDate" placeholder="Sana (masalan: 2026-yil, Dekabr)">
+                    <input type="text" id="newNewsTitle" placeholder="E’lon sarlavhasi...">
+                    <textarea id="newNewsText" rows="2" placeholder="E’lon matni..."></textarea>
+                    <button class="action-btn save-btn" onclick="addNews()">E’lonni joylash</button>
+                </div>
+
+                <div class="news-list" id="newsList"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        © 2026 | Toshkent viloyati, Bekobod shahar, 5-sonli umumta'lim maktabi — <span id="footerClassName">9-"E" sinfi</span>
+    </footer>
+
+    <!-- PAROL OYNASI (MODAL) -->
+    <div class="modal-overlay" id="passwordModal">
+        <div class="modal-box">
+            <h3>🔐 Parolni kiriting</h3>
+            <p>Ushbu bo‘limni boshqarish uchun maxsus kodni kiriting:</p>
+            <input type="password" inputmode="numeric" id="passwordInput" placeholder="••••••••" onkeydown="if(event.key==='Enter') checkPassword()">
+            <div class="modal-error" id="passwordError">❌ Kod noto‘g‘ri! Qaytadan urinib ko‘ring.</div>
+            <div class="modal-actions">
+                <button class="btn-cancel" onclick="closeModal()">Bekor qilish</button>
+                <button class="btn-confirm" onclick="checkPassword()">Tasdiqlash</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const SECRET_CODE = "20112011";
+        let currentAction = null;
+        let isAboutEditing = false;
+        let isScheduleEditing = false;
+        let isStudentsEditing = false;
+        let isNewsEditing = false;
+
+        // Tablarni almashtirish
+        function showTab(tabId, btn) {
+            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
+            document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            btn.classList.add('active');
+        }
+
+        // Parol modalini ochish
+        function requestPassword(action) {
+            currentAction = action;
+            document.getElementById('passwordInput').value = '';
+            document.getElementById('passwordError').style.display = 'none';
+            document.getElementById('passwordModal').classList.add('active');
+            setTimeout(() => document.getElementById('passwordInput').focus(), 100);
+        }
+
+        function closeModal() {
+            document.getElementById('passwordModal').classList.remove('active');
+            currentAction = null;
+        }
+
+        function checkPassword() {
+            const val = document.getElementById('passwordInput').value.trim();
+            if (val === SECRET_CODE) {
+                const action = currentAction;
+                closeModal();
+                if (action === 'about') {
+                    enableAboutEdit();
+                } else if (action === 'media') {
+                    document.getElementById('mediaInput').click();
+                } else if (action === 'schedule') {
+                    enableScheduleEdit();
+                } else if (action === 'students') {
+                    enableStudentsEdit();
+                } else if (action === 'news') {
+                    enableNewsEdit();
+                }
+            } else {
+                document.getElementById('passwordError').style.display = 'block';
+            }
+        }
+
+        // ==========================================
+        // 0. SINF HAQIDA BO'LIMI (QO'LDA INPUTLAR BILAN)
+        // ==========================================
+        const defaultAboutData = {
+            className: '9-"E" sinf',
+            classYear: '2026/2027 o‘quv yili',
+            schoolTitle: '5-maktab',
+            schoolSub: 'Bekobod shahri',
+            teacherName: "Sultonova Ma'mura",
+            teacherRole: 'Sinf rahbari',
+            description: 'Xush kelibsiz! Bu yerda Toshkent viloyati, Bekobod shahar 5-sonli umumta\'lim maktabining 9-"E" sinfi kundalik hayoti, esdalik rasm va videolari, dars jadvali hamda muhim e\'lonlar jamlangan.'
+        };
+
+        let aboutData = JSON.parse(localStorage.getItem('9e_about_v2')) || defaultAboutData;
+
+        function applyClassNameToPage(className) {
+            const cleanName = (className || '9-"E" sinf').trim();
+            document.getElementById('headerClassName').innerText = cleanName.toUpperCase();
+            document.getElementById('aboutClassName').innerText = cleanName;
+            document.getElementById('studentsTabClassName').innerText = cleanName;
+            document.getElementById('footerClassName').innerText = cleanName;
+            document.title = `Toshkent viloyati, Bekobod shahar, 5-sonli umumta'lim maktabi | ${cleanName}`;
+        }
+
+        function renderAboutView() {
+            document.getElementById('aboutDescription').innerText = aboutData.description;
+            document.getElementById('statSchoolTitle').innerText = aboutData.schoolTitle;
+            document.getElementById('statSchoolSub').innerText = aboutData.schoolSub;
+            document.getElementById('statClassYear').innerText = aboutData.classYear;
+            document.getElementById('statTeacherName').innerText = aboutData.teacherName;
+            document.getElementById('statTeacherRole').innerText = aboutData.teacherRole;
+            applyClassNameToPage(aboutData.className);
+        }
+
+        function livePreviewClassName(val) {
+            applyClassNameToPage(val);
+        }
+
+        function toggleAboutEdit() {
+            if (!isAboutEditing) {
+                requestPassword('about');
+            } else {
+                aboutData = {
+                    className: document.getElementById('inputClassName').value.trim() || '9-"E" sinf',
+                    classYear: document.getElementById('inputClassYear').value.trim(),
+                    schoolTitle: document.getElementById('inputSchoolTitle').value.trim(),
+                    schoolSub: document.getElementById('inputSchoolSub').value.trim(),
+                    teacherName: document.getElementById('inputTeacherName').value.trim(),
+                    teacherRole: document.getElementById('inputTeacherRole').value.trim(),
+                    description: document.getElementById('inputAboutDesc').value.trim()
+                };
+                localStorage.setItem('9e_about_v2', JSON.stringify(aboutData));
+                renderAboutView();
+
+                isAboutEditing = false;
+                document.getElementById('aboutEditPanel').classList.remove('active');
+                const btn = document.getElementById('editAboutBtn');
+                btn.innerHTML = '🔒 Ma’lumotlarni tahrirlash';
+                btn.classList.remove('save-btn');
+            }
+        }
+
+        function enableAboutEdit() {
+            isAboutEditing = true;
+            document.getElementById('inputClassName').value = aboutData.className;
+            document.getElementById('inputClassYear').value = aboutData.classYear;
+            document.getElementById('inputSchoolTitle').value = aboutData.schoolTitle;
+            document.getElementById('inputSchoolSub').value = aboutData.schoolSub;
+            document.getElementById('inputTeacherName').value = aboutData.teacherName;
+            document.getElementById('inputTeacherRole').value = aboutData.teacherRole;
+            document.getElementById('inputAboutDesc').value = aboutData.description;
+
+            document.getElementById('aboutEditPanel').classList.add('active');
+            const btn = document.getElementById('editAboutBtn');
+            btn.innerHTML = '✅ Saqlash';
+            btn.classList.add('save-btn');
+            document.getElementById('inputClassName').focus();
+        }
+
+        renderAboutView();
+
+        // ==========================================
+        // 1. RASM VA VIDEO YUKLASH
+        // ==========================================
+        function handleMediaUpload(event) {
+            const files = event.target.files;
+            const grid = document.getElementById('mediaGrid');
+            const emptyBox = document.getElementById('emptyGallery');
+
+            if (files.length > 0 && emptyBox) {
+                emptyBox.style.display = 'none';
+            }
+
+            for (let file of files) {
+                const url = URL.createObjectURL(file);
+                const card = document.createElement('div');
+                card.className = 'media-card';
+
+                if (file.type.startsWith('image/')) {
+                    card.innerHTML = `
+                        <img src="${url}" alt="${file.name}">
+                        <div class="media-caption"><span>📸 ${file.name}</span></div>
+                    `;
+                } else if (file.type.startsWith('video/')) {
+                    card.innerHTML = `
+                        <video controls playsinline>
+                            <source src="${url}" type="${file.type}">
+                        </video>
+                        <div class="media-caption"><span>🎥 ${file.name}</span></div>
+                    `;
+                }
+                grid.prepend(card);
+            }
+            event.target.value = '';
+        }
+
+        // ==========================================
+        // 2. DARS JADVALI (QO'LDA INPUTLAR BILAN)
+        // ==========================================
+        const defaultScheduleData = [
+            {
+                day: "Dushanba",
+                lessons: [
+                    { subject: "Kelajak soati", teacher: "Sultonova M.D." },
+                    { subject: "Jismoniy tarbiya", teacher: "Xodjanazarov A. / Sadullayev S.S." },
+                    { subject: "Ona tili", teacher: "Fayziyeva Z.T." },
+                    { subject: "Informatika", teacher: "Abdukasimov A.M. / Karimova I.Y." },
+                    { subject: "Algebra", teacher: "Omanov Z.Y." },
+                    { subject: "Ingliz tili", teacher: "Azamjonov B.U. / Umarova G.X." }
+                ]
+            },
+            {
+                day: "Seshanba",
+                lessons: [
+                    { subject: "O‘zbekiston tarixi", teacher: "" },
+                    { subject: "Texnologiya", teacher: "Xudaykulova M.R. / O‘rozmatov M.E." },
+                    { subject: "Kimyo", teacher: "Turonova M.I." },
+                    { subject: "Jismoniy tarbiya", teacher: "Xodjanazarov A. / Sadullayev S.S." },
+                    { subject: "Biologiya", teacher: "Urisheva M.G." },
+                    { subject: "Algebra", teacher: "Omanov Z.Y." }
+                ]
+            },
+            {
+                day: "Chorshanba",
+                lessons: [
+                    { subject: "Ingliz tili", teacher: "Umarova G.X. / Azamjonov B.U." },
+                    { subject: "Algebra", teacher: "Omanov Z.Y." },
+                    { subject: "Ona tili", teacher: "Fayziyeva Z.T." },
+                    { subject: "Rus tili (n)", teacher: "Eshankulov N.X. / Karimbayev U.O." },
+                    { subject: "Adabiyot", teacher: "Fayziyeva Z.T." }
+                ]
+            },
+            {
+                day: "Payshanba",
+                lessons: [
+                    { subject: "Ona tili", teacher: "Fayziyeva Z.T." },
+                    { subject: "Davlat va huquq asoslari", teacher: "Salimbayev U.B." },
+                    { subject: "Rus tili (n)", teacher: "Eshankulov N.X. / Karimbayev U.O." },
+                    { subject: "Tarbiya", teacher: "Mirzayeva B.X." },
+                    { subject: "Geografiya", teacher: "Goyipov T.S." },
+                    { subject: "Fizika", teacher: "Sultonova M.D." }
+                ]
+            },
+            {
+                day: "Juma",
+                lessons: [
+                    { subject: "Ona tili", teacher: "Fayziyeva Z.T." },
+                    { subject: "Geometriya", teacher: "Omanov Z.Y." },
+                    { subject: "Chizmachilik", teacher: "Kasimova D.F." },
+                    { subject: "Fizika", teacher: "Sultonova M.D." },
+                    { subject: "Informatika", teacher: "Karimova I.Y. / Abdukasimov A.M." },
+                    { subject: "Kimyo", teacher: "Turonova M.I." }
+                ]
+            },
+            {
+                day: "Shanba",
+                lessons: [
+                    { subject: "Geografiya", teacher: "Goyipov T.S." },
+                    { subject: "Geometriya", teacher: "Omanov Z.Y." },
+                    { subject: "O‘zbekiston tarixi", teacher: "" },
+                    { subject: "Jahon tarixi", teacher: "Matoboyeva D.A." },
+                    { subject: "Biologiya", teacher: "Urisheva M.G." },
+                    { subject: "Ingliz tili", teacher: "Umarova G.X. / Azamjonov B.U." }
+                ]
+            }
+        ];
+
+        let scheduleData = JSON.parse(localStorage.getItem('9e_schedule_v2')) || defaultScheduleData;
+
+        function renderSchedule() {
+            const grid = document.getElementById('scheduleGrid');
+            grid.innerHTML = '';
+
+            scheduleData.forEach((dayObj, dIdx) => {
+                const card = document.createElement('div');
+                card.className = 'day-card';
+
+                if (!isScheduleEditing) {
+                    let listHtml = '<ol>';
+                    dayObj.lessons.forEach(les => {
+                        if (les.subject.trim() !== '') {
+                            listHtml += `<li><span class="lesson-title">${les.subject}</span>${les.teacher ? `<span class="lesson-info">${les.teacher}</span>` : ''}</li>`;
+                        }
+                    });
+                    listHtml += '</ol>';
+                    card.innerHTML = `<h3>${dayObj.day}</h3>${listHtml}`;
+                } else {
+                    let inputsHtml = `<h3>${dayObj.day}</h3>`;
+                    dayObj.lessons.forEach((les, lIdx) => {
+                        inputsHtml += `
+                            <div class="lesson-edit-row">
+                                <input type="text" value="${les.subject.replace(/"/g, '&quot;')}" placeholder="${lIdx + 1}-dars fani" oninput="scheduleData[${dIdx}].lessons[${lIdx}].subject = this.value">
+                                <input type="text" value="${les.teacher.replace(/"/g, '&quot;')}" placeholder="O‘qituvchi (ixtiyoriy)" oninput="scheduleData[${dIdx}].lessons[${lIdx}].teacher = this.value">
+                            </div>
+                        `;
+                    });
+                    inputsHtml += `<button class="action-btn" style="width:100%; justify-content:center; margin-top:4px;" onclick="addLessonRow(${dIdx})">➕ Dars qo‘shish</button>`;
+                    card.innerHTML = inputsHtml;
+                }
+                grid.appendChild(card);
+            });
+        }
+
+        function addLessonRow(dayIdx) {
+            scheduleData[dayIdx].lessons.push({ subject: "", teacher: "" });
+            renderSchedule();
+        }
+
+        function toggleScheduleEdit() {
+            if (!isScheduleEditing) {
+                requestPassword('schedule');
+            } else {
+                scheduleData.forEach(d => {
+                    d.lessons = d.lessons.filter(l => l.subject.trim() !== '');
+                });
+                localStorage.setItem('9e_schedule_v2', JSON.stringify(scheduleData));
+                isScheduleEditing = false;
+                const btn = document.getElementById('editScheduleBtn');
+                btn.innerHTML = '🔒 Jadvalni tahrirlash';
+                btn.classList.remove('save-btn');
+                renderSchedule();
+            }
+        }
+
+        function enableScheduleEdit() {
+            isScheduleEditing = true;
+            const btn = document.getElementById('editScheduleBtn');
+            btn.innerHTML = '✅ Saqlash';
+            btn.classList.add('save-btn');
+            renderSchedule();
+        }
+
+        renderSchedule();
+
+        // ==========================================
+        // 3. O'QUVCHILAR RO'YXATI (QO'LDA INPUTLAR BILAN)
+        // ==========================================
+        const defaultStudents = [
+            "1-o‘quvchi (Ism Familiya)",
+            "2-o‘quvchi (Ism Familiya)",
+            "3-o‘quvchi (Ism Familiya)",
+            "4-o‘quvchi (Ism Familiya)"
+        ];
+
+        let students = JSON.parse(localStorage.getItem('9e_students')) || defaultStudents;
+
+        function renderStudents() {
+            const list = document.getElementById('studentList');
+            list.innerHTML = '';
+            students.forEach((name, index) => {
+                const item = document.createElement('div');
+                item.className = 'student-item';
+                if (!isStudentsEditing) {
+                    item.innerHTML = `
+                        <div class="avatar">${index + 1}</div>
+                        <div class="student-name">${name}</div>
+                    `;
+                } else {
+                    item.innerHTML = `
+                        <div class="avatar">${index + 1}</div>
+                        <input type="text" class="student-edit-input" value="${name.replace(/"/g, '&quot;')}" oninput="students[${index}] = this.value">
+                        <button class="del-btn" onclick="deleteStudent(${index})" title="O‘chirish">×</button>
+                    `;
+                }
+                list.appendChild(item);
+            });
+        }
+
+        function toggleStudentsEdit() {
+            if (!isStudentsEditing) {
+                requestPassword('students');
+            } else {
+                students = students.map(s => s.trim()).filter(s => s !== '');
+                localStorage.setItem('9e_students', JSON.stringify(students));
+                isStudentsEditing = false;
+                document.getElementById('addStudentBox').classList.remove('active');
+                const btn = document.getElementById('editStudentsBtn');
+                btn.innerHTML = '🔒 Ismlarni tahrirlash';
+                btn.classList.remove('save-btn');
+                renderStudents();
+            }
+        }
+
+        function enableStudentsEdit() {
+            isStudentsEditing = true;
+            document.getElementById('addStudentBox').classList.add('active');
+            const btn = document.getElementById('editStudentsBtn');
+            btn.innerHTML = '✅ Saqlash';
+            btn.classList.add('save-btn');
+            renderStudents();
+        }
+
+        function addStudent() {
+            const input = document.getElementById('newStudentInput');
+            const name = input.value.trim();
+            if (name) {
+                students.push(name);
+                localStorage.setItem('9e_students', JSON.stringify(students));
+                input.value = '';
+                renderStudents();
+            }
+        }
+
+        function deleteStudent(index) {
+            students.splice(index, 1);
+            localStorage.setItem('9e_students', JSON.stringify(students));
+            renderStudents();
+        }
+
+        renderStudents();
+
+        // ==========================================
+        // 4. E'LONLAR BO'LIMI (QO'LDA INPUTLAR BILAN)
+        // ==========================================
+        const defaultNews = [
+            {
+                date: "2026-yil, Dekabr",
+                title: "Yangi yil tadbiriga tayyorgarlik!",
+                text: "Barcha sinfdoshlarimizni maktab tadbirida faol qatnashishga chorlaymiz."
+            }
+        ];
+
+        let newsItems = JSON.parse(localStorage.getItem('9e_news')) || defaultNews;
+
+        function renderNews() {
+            const list = document.getElementById('newsList');
+            list.innerHTML = '';
+            newsItems.forEach((item, index) => {
+                const div = document.createElement('div');
+                div.className = 'news-item';
+                if (!isNewsEditing) {
+                    div.innerHTML = `
+                        <div class="news-content">
+                            <span class="news-date">${item.date}</span>
+                            <h3>${item.title}</h3>
+                            <p>${item.text}</p>
+                        </div>
+                    `;
+                } else {
+                    div.innerHTML = `
+                        <div class="news-content">
+                            <input type="text" value="${item.date.replace(/"/g, '&quot;')}" placeholder="Sana" oninput="newsItems[${index}].date = this.value">
+                            <input type="text" value="${item.title.replace(/"/g, '&quot;')}" placeholder="Sarlavha" oninput="newsItems[${index}].title = this.value">
+                            <textarea rows="2" placeholder="Matn" oninput="newsItems[${index}].text = this.value">${item.text}</textarea>
+                        </div>
+                        <button class="del-btn" onclick="deleteNews(${index})" title="O‘chirish">×</button>
+                    `;
+                }
+                list.appendChild(div);
+            });
+        }
+
+        function toggleNewsEdit() {
+            if (!isNewsEditing) {
+                requestPassword('news');
+            } else {
+                newsItems = newsItems.filter(n => n.title.trim() !== '' || n.text.trim() !== '');
+                localStorage.setItem('9e_news', JSON.stringify(newsItems));
+                isNewsEditing = false;
+                document.getElementById('addNewsBox').classList.remove('active');
+                const btn = document.getElementById('editNewsBtn');
+                btn.innerHTML = '🔒 E’lonlarni tahrirlash';
+                btn.classList.remove('save-btn');
+                renderNews();
+            }
+        }
+
+        function enableNewsEdit() {
+            isNewsEditing = true;
+            document.getElementById('addNewsBox').classList.add('active');
+            const btn = document.getElementById('editNewsBtn');
+            btn.innerHTML = '✅ Saqlash';
+            btn.classList.add('save-btn');
+            renderNews();
+        }
+
+        function addNews() {
+            const dateInput = document.getElementById('newNewsDate');
+            const titleInput = document.getElementById('newNewsTitle');
+            const textInput = document.getElementById('newNewsText');
+
+            const date = dateInput.value.trim() || "2026-yil";
+            const title = titleInput.value.trim();
+            const text = textInput.value.trim();
+
+            if (title && text) {
+                newsItems.unshift({ date, title, text });
+                localStorage.setItem('9e_news', JSON.stringify(newsItems));
+                dateInput.value = '';
+                titleInput.value = '';
+                textInput.value = '';
+                renderNews();
+            }
+        }
+
+        function deleteNews(index) {
+            newsItems.splice(index, 1);
+            localStorage.setItem('9e_news', JSON.stringify(newsItems));
+            renderNews();
+        }
+
+        renderNews();
+
+        // ==========================================
+        // 5. ORQA FON EFFEKTI
+        // ==========================================
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', resizeCanvas);
+        resizeCanvas();
+
+        const particleCount = window.innerWidth < 600 ? 25 : 45;
+        for (let i = 0; i < particleCount; i++) {
+            particles.push({
+                x: Math.random() * canvas.width,
+                y: Math.random() * canvas.height,
+                r: Math.random() * 2.5 + 1,
+                dx: (Math.random() - 0.5) * 0.6,
+                dy: (Math.random() - 0.5) * 0.6
+            });
+        }
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = 0; i < particles.length; i++) {
+                let p = particles[i];
+                p.x += p.dx;
+                p.y += p.dy;
+
+                if (p.x < 0 || p.x > canvas.width) p.dx *= -1;
+                if (p.y < 0 || p.y > canvas.height) p.dy *= -1;
+
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(37, 99, 235, 0.25)';
+                ctx.fill();
+
+                for (let j = i + 1; j < particles.length; j++) {
+                    let p2 = particles[j];
+                    let dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+                    if (dist < 110) {
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(p2.x, p2.y);
+                        ctx.strokeStyle = `rgba(37, 99, 235, ${0.12 * (1 - dist / 110)})`;
+                        ctx.lineWidth = 1;
+                        ctx.stroke();
+                    }
+                }
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+    </script>
+
+</body>
+</html>
